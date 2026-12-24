@@ -1,0 +1,36 @@
+{
+  "eos_id": "eos2a9n",
+  "slug": "chembl-similarity",
+  "task": "Sampling",
+  "subtask": "Similarity search",
+  "status": "pointers_only",
+  "caveat": "Nothing is trained. The search runs on the Reymond group's web server, which does not say which ChEMBL release it holds.",
+  "licence_note": "ChEMBL is CC BY-SA 3.0.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "chembl-remote",
+      "status": "pointer",
+      "dataset_role": "search-library",
+      "dataset": "ChEMBL, as held by the multi-fpb.gdb.tools server (release not stated)",
+      "label_type": "none",
+      "reason_code": "remote_service",
+      "reason": "The library is searched on a remote server and is not part of the model.",
+      "dataset_url": "https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/",
+      "data_license": "CC-BY-SA-3.0",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
+      "data_license_basis": "database-terms",
+      "evidence": "model/framework/code/chembl_similarity.py queries https://multi-fpb.gdb.tools/chemblsFP.v1.NoJava/search.jsp; the server answered on 2026-12-24 with neighbours from ChEMBL and gave no release.",
+      "confidence": "medium",
+      "note": "The server searches with a substructure fingerprint (sFP)."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
